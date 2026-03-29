@@ -1,0 +1,40 @@
+.DS_Store
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+include/
+pyvenv.cfg
+pip-selfcheck.json
+
+# Build/compile outputs
+*.exe
+*.out
+*.o
+
+# Generated reports and temporary files
+output/
+code/output/
+*.log
+
+# Moodle submissions (mantém apenas o placeholder)
+submissions/*
+!submissions/.gitkeep
+
+# Arquivos de pacotes e backups
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar

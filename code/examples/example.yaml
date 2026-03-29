@@ -1,0 +1,56 @@
+tolerance:
+  rel: 1e-5
+  abs: 1e-8
+
+tests:
+  # Apenas vê o output do programa
+  - id: basic
+    expected: |
+      Hello World!
+
+  - id: basic with expected in file
+    expected_file: expected/hello.txt
+
+  # Leitura direta pelo stdin
+  - id: stdin
+    stdin: |
+      5
+      1 2 3 4 5
+    expected: |
+      soma=15
+      media=3.0
+
+  # Caso de arquivo fixo: programa abre "placas.txt"
+  - id: file
+    files:
+      placas.txt: |
+        ABC-1234
+        DEF-5678
+        GHI-9999
+    expected: |
+      Foram lidas 3 placas
+
+  # Caso misto: stdin + arquivo auxiliar
+  - id: stdin_file
+    stdin: |
+      3
+    files:
+      placas.txt: |
+        AAA-0001
+        BBB-0002
+        CCC-0003
+    expected: |
+      Nome do arquivo recebido: placas.txt
+      Foram lidas 3 placas
+
+  # Tolerancias expecíficas
+  - id: optional
+    stdin: |
+      1000
+      1 1 1 1 1 1 1 ...
+    expected: |
+      soma=1000
+      media=1.0
+    # tolerâncias específicas para este teste (opcionais; se ausentes usa as globais)
+    rel: 1e-6
+    abs: 1e-9

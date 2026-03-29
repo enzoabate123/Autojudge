@@ -1,0 +1,5 @@
+# lista de casos de teste
+tests:
+  - id: test1
+    expected: |     # saída esperada exata (respeita linhas e espaços)
+      
