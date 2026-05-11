@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Judge – Relatório</title>
+  <link rel="stylesheet" href="report.css">
+  <style>
+    /* Fallback leve (caso report.css não esteja ao lado do HTML) */
+    :root {
+      --bg:#f9fafb; --panel:#fff; --border:#e5e7eb; --text:#111827;
+      --muted:#374151; --muted-2:#6b7280; --row-alt:#fafafa; --row-hover:#f3f4f6;
+      --chip-ac:#16a34a; --chip-wa:#f59e0b; --chip-err:#dc2626; --chip-unk:#6b7280;
+      --pre-bg:#0b1020; --pre-fg:#e5e7eb; --link:#2563eb;
+      --diff-add:#22c55e; --diff-del:#ef4444; --diff-hunk:#eab308;
+    }
+    body{margin:24px;background:var(--bg);color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial;}
+    .container{max-width:1100px;margin:0 auto;}
+    h1{font-size:22px;margin:0 0 12px}
+    .legend{font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .chip{padding:2px 8px;border-radius:999px;font-weight:700;color:#fff;font-size:12px}
+    .chip-ac{background:var(--chip-ac)} .chip-wa{background:var(--chip-wa)}
+    .chip-err{background:var(--chip-err)} .chip-unk{background:var(--chip-unk)}
+    .stats{font-size:13px;color:var(--muted-2)}
+    .diff-legend{font-size:13px;color:var(--muted-2);margin:16px 0}
+    .diff-legend h2{font-size:14px;margin-bottom:6px}
+    .diff-legend ul{margin:0;padding-left:18px}
+    .diff-legend li{margin-bottom:2px}
+    table.report{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    thead th{background:#111827;color:#fff;text-align:left;padding:10px 12px;position:sticky;top:0;z-index:1}
+    tbody td{padding:10px 12px;border-top:1px solid #f3f4f6;vertical-align:top}
+    tbody tr:nth-child(even){background:var(--row-alt)}
+    tbody tr:hover{background:var(--row-hover)}
+    td.col-name{font-weight:600;width:18%}
+    td.col-status{width:10%;text-align:center}
+    td.col-msg{width:72%}
+    td.col-msg details summary{cursor:pointer;color:var(--link);text-decoration:underline;list-style:none}
+    td.col-msg details>summary::-webkit-details-marker{display:none}
+    td.col-msg pre{background:var(--pre-bg);color:var(--pre-fg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace;line-height:1.35}
+    .diff-add{color:var(--diff-add)} .diff-del{color:var(--diff-del)} .diff-hunk{color:var(--diff-hunk)}
+    .plag-box {
+      margin-top:8px;
+      padding:8px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:#fff7ed;
+      font-size:13px;
+      color:#b45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Auto Judge – Relatório</h1>
+
+    <div class="legend">
+      <span class="chip chip-ac">AC</span>
+      <span class="chip chip-wa">WA</span>
+      <span class="chip chip-err">CE/RE</span>
+      <span class="stats">Total: 21 • AC: 0 • WA: 2 • CE/RE: 19 • PL: 0</span>
+    </div>
+
+    <table class="report">
+      <thead>
+        <tr><th>name</th><th>status</th><th>msg</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name">BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:10:8: error: unknown type name &#x27;pthread_barrier_t&#x27;
+static pthread_barrier_t barrier;
+       ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:16:5: error: implicit declaration of function &#x27;pthread_barrier_wait&#x27; is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    pthread_barrier_wait(&amp;barrier);
+    ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:31:5: error: implicit declaration of function &#x27;pthread_barrier_init&#x27; is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    pthread_barrier_init(&amp;barrier, NULL, (unsigned)(W + 1));
+    ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:31:5: note: did you mean &#x27;pthread_attr_init&#x27;?
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread.h:263:5: note: &#x27;pthread_attr_init&#x27; declared here
+int pthread_attr_init(pthread_attr_t *);
+    ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:42:5: error: implicit declaration of function &#x27;pthread_barrier_wait&#x27; is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    pthread_barrier_wait(&amp;barrier);
+    ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:91:5: error: implicit declaration of function &#x27;pthread_barrier_destroy&#x27; is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+    pthread_barrier_destroy(&amp;barrier);
+    ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:91:5: note: did you mean &#x27;pthread_attr_destroy&#x27;?
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread.h:230:5: note: &#x27;pthread_attr_destroy&#x27; declared here
+int pthread_attr_destroy(pthread_attr_t *);
+    ^
+5 errors generated.</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">BRUNO TARDIN FERNANDES_2822495_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_tempo_us&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-ba59ad.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-f39e2b.o
+duplicate symbol &#x27;_todas_iguais&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-ba59ad.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-f39e2b.o
+duplicate symbol &#x27;_valor_esperado&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-ba59ad.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-f39e2b.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-ba59ad.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-f39e2b.o
+ld: 4 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_tempo_ms&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-f09360.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-ef31a5.o
+duplicate symbol &#x27;_inicializa_vetor&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-f09360.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-ef31a5.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-f09360.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-ef31a5.o
+duplicate symbol &#x27;_verifica_tudo_igual&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-f09360.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-ef31a5.o
+duplicate symbol &#x27;_imprime_resultado_igualdade&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-f09360.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-ef31a5.o
+ld: 5 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DANIEL SANTOS CIPRIANI_2822461_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_diferenca_ms&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_processos-13de78.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_threads-c8e4fc.o
+duplicate symbol &#x27;_valor_esperado&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_processos-13de78.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_threads-c8e4fc.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_processos-13de78.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_DanielCipriani_DiegoFonseca_threads-c8e4fc.o
+ld: 3 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DAVI DE MENDONCA RANGEL_2822475_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/DAVI DE MENDONCA RANGEL_2822475_assignsubmission_file/lab7_threads.c:40:56: warning: cast to &#x27;void *&#x27; from smaller integer type &#x27;int&#x27; [-Wint-to-void-pointer-cast]
+        pthread_create(&amp;threads[t], NULL, alteraVetor, (void *)t);
+                                                       ^~~~~~~~~
+1 warning generated.
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_fork-f32281.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-749b34.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DIANA JASMIN IBANEZ-SOSA_2822473_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_fork-571047.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-00f5ec.o
+duplicate symbol &#x27;_check_equal&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_fork-571047.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-00f5ec.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">EDUARDO FIGUEIRA CRAVO NEUMAYER_2822474_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_diff_ms&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos_EduardoNeumayer-a72a20.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads_EduardoNeumayer-5e8a72.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos_EduardoNeumayer-a72a20.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads_EduardoNeumayer-5e8a72.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">EDUARDO INFANTE DE CASTRO THOMPSON_2822462_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-wa">
+              WA
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,7 @@</span>
+
+<span class="diff-add">+Processos:</span>
+<span class="diff-add">+Tempo: 0.015181 segundos</span>
+<span class="diff-add">+Vetor consistente? SIM</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Threads:</span>
+<span class="diff-add">+Tempo: 0.000502 segundos</span>
+<span class="diff-add">+Vetor consistente? NAO</span>
+=== END ===
+## Test test2 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,7 @@</span>
+
+<span class="diff-add">+Processos:</span>
+<span class="diff-add">+Tempo: 0.021970 segundos</span>
+<span class="diff-add">+Vetor consistente? SIM</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Threads:</span>
+<span class="diff-add">+Tempo: 0.000484 segundos</span>
+<span class="diff-add">+Vetor consistente? SIM</span>
+=== END ===
+## Test test3 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,7 @@</span>
+
+<span class="diff-add">+Processos:</span>
+<span class="diff-add">+Tempo: 0.017237 segundos</span>
+<span class="diff-add">+Vetor consistente? SIM</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Threads:</span>
+<span class="diff-add">+Tempo: 0.000568 segundos</span>
+<span class="diff-add">+Vetor consistente? NAO</span>
+=== END ===
+## Test test4 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,7 @@</span>
+
+<span class="diff-add">+Processos:</span>
+<span class="diff-add">+Tempo: 0.032371 segundos</span>
+<span class="diff-add">+Vetor consistente? SIM</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Threads:</span>
+<span class="diff-add">+Tempo: 0.001122 segundos</span>
+<span class="diff-add">+Vetor consistente? NAO</span>
+=== END ===</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE BERMUDES DE OLIVEIRA LEITE_2822492_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/Lab7v1-325f23.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/Lab7v2-4fdf1e.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE VANZIN DOS SANTOS ROCHA_2822476_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-wa">
+              WA
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,47 @@</span>
+
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 0 executou em: 131 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 1 executou em: 61 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 2 executou em: 66 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 3 executou em: 68 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 4 executou em: 66 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 5 executou em: 69 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 6 executou em: 64 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 7 executou em: 196 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 8 executou em: 320 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 9 executou em: 99 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+[Processos] Todas as posições são iguais (Valor: 5).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM THREADS ---</span>
+<span class="diff-add">+Thread 0 executou em: 5 us</span>
+<span class="diff-add">+Thread 1 executou em: 6 us</span>
+<span class="diff-add">+Thread 2 executou em: 6 us</span>
+<span class="diff-add">+Thread 3 executou em: 3 us</span>
+<span class="diff-add">+Thread 5 executou em: 3 us</span>
+<span class="diff-add">+Thread 4 executou em: 18 us</span>
+<span class="diff-add">+Thread 6 executou em: 4 us</span>
+<span class="diff-add">+Thread 7 executou em: 4 us</span>
+<span class="diff-add">+Thread 8 executou em: 3 us</span>
+<span class="diff-add">+Thread 9 executou em: 3 us</span>
+<span class="diff-add">+[Threads] Todas as posições são iguais (Valor: 7166).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Testes concluídos.</span>
+=== END ===
+## Test test2 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,47 @@</span>
+
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 0 executou em: 73 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 1 executou em: 67 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 2 executou em: 101 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 3 executou em: 67 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 4 executou em: 68 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 5 executou em: 67 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 6 executou em: 64 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 7 executou em: 72 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 8 executou em: 60 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 9 executou em: 64 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+[Processos] Todas as posições são iguais (Valor: 5).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM THREADS ---</span>
+<span class="diff-add">+Thread 0 executou em: 6 us</span>
+<span class="diff-add">+Thread 1 executou em: 5 us</span>
+<span class="diff-add">+Thread 2 executou em: 5 us</span>
+<span class="diff-add">+Thread 3 executou em: 6 us</span>
+<span class="diff-add">+Thread 4 executou em: 3 us</span>
+<span class="diff-add">+Thread 5 executou em: 4 us</span>
+<span class="diff-add">+Thread 6 executou em: 3 us</span>
+<span class="diff-add">+Thread 7 executou em: 4 us</span>
+<span class="diff-add">+Thread 8 executou em: 3 us</span>
+<span class="diff-add">+Thread 9 executou em: 5 us</span>
+<span class="diff-add">+[Threads] Todas as posições são iguais (Valor: 7166).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Testes concluídos.</span>
+=== END ===
+## Test test3 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,47 @@</span>
+
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 0 executou em: 108 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 1 executou em: 61 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 2 executou em: 62 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 3 executou em: 64 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 4 executou em: 65 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 5 executou em: 72 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 6 executou em: 67 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 7 executou em: 60 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 8 executou em: 63 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 9 executou em: 49 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+[Processos] Todas as posições são iguais (Valor: 5).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM THREADS ---</span>
+<span class="diff-add">+Thread 0 executou em: 5 us</span>
+<span class="diff-add">+Thread 2 executou em: 4 us</span>
+<span class="diff-add">+Thread 1 executou em: 4 us</span>
+<span class="diff-add">+Thread 3 executou em: 3 us</span>
+<span class="diff-add">+Thread 4 executou em: 5 us</span>
+<span class="diff-add">+Thread 6 executou em: 3 us</span>
+<span class="diff-add">+Thread 5 executou em: 21 us</span>
+<span class="diff-add">+Thread 7 executou em: 4 us</span>
+<span class="diff-add">+Thread 8 executou em: 5 us</span>
+<span class="diff-add">+Thread 9 executou em: 5 us</span>
+<span class="diff-add">+[Threads] Todas as posições são iguais (Valor: 7166).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Testes concluídos.</span>
+=== END ===
+## Test test4 — WA
+# === DIFF ===
+
+<span class="diff-hunk">@@ -0,0 +1,47 @@</span>
+
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 0 executou em: 63 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 1 executou em: 60 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 2 executou em: 64 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 3 executou em: 176 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 4 executou em: 66 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 5 executou em: 65 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 6 executou em: 59 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 7 executou em: 61 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 8 executou em: 59 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+Processo filho 9 executou em: 65 us</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM PROCESSOS ---</span>
+<span class="diff-add">+[Processos] Todas as posições são iguais (Valor: 5).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+--- INICIANDO TESTE COM THREADS ---</span>
+<span class="diff-add">+Thread 0 executou em: 5 us</span>
+<span class="diff-add">+Thread 1 executou em: 8 us</span>
+<span class="diff-add">+Thread 2 executou em: 8 us</span>
+<span class="diff-add">+Thread 3 executou em: 6 us</span>
+<span class="diff-add">+Thread 4 executou em: 6 us</span>
+<span class="diff-add">+Thread 5 executou em: 3 us</span>
+<span class="diff-add">+Thread 6 executou em: 6 us</span>
+<span class="diff-add">+Thread 7 executou em: 4 us</span>
+<span class="diff-add">+Thread 8 executou em: 6 us</span>
+<span class="diff-add">+Thread 9 executou em: 7 us</span>
+<span class="diff-add">+[Threads] Todas as posições são iguais (Valor: 7166).</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+Testes concluídos.</span>
+=== END ===</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JOAO VITOR CASTRO CASCAO_2822460_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/main2-731503.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/main-e6e3ca.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUCIE BRUNELLE_2822488_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_fork-5cf95a.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-e58db6.o
+duplicate symbol &#x27;_check_equal&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_fork-5cf95a.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-e58db6.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUIS FELIPE DA SILVA GOMES_2822484_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_tempo_ms&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7th-972a12.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7-e8c3a7.o
+duplicate symbol &#x27;_worker&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7th-972a12.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7-e8c3a7.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7th-972a12.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7-e8c3a7.o
+ld: 3 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MARIA ISABEL SOARES BRANDAO NICOLAU_2822470_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/benchmark-97573c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-8297fc.o
+duplicate symbol &#x27;_inicializar_vetor&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-8297fc.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-64795d.o
+duplicate symbol &#x27;_verificar_vetor&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-8297fc.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-64795d.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/benchmark-97573c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-64795d.o
+ld: 4 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MATHEUS DA SILVA OLIVEIRA_2822489_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/MATHEUS DA SILVA OLIVEIRA_2822489_assignsubmission_file/threads.c:42:22: warning: incompatible integer to pointer conversion assigning to &#x27;pthread_t&#x27; (aka &#x27;struct _opaque_pthread_t *&#x27;) from &#x27;int&#x27; [-Wint-conversion]
+        threadIds[i] = i;
+                     ^ ~
+1 warning generated.
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-cc8403.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-537df7.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_diferenca_ms&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-3079d4.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-112267.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-3079d4.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-112267.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAEL MESQUITA TERRA PRATES_2822480_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-f12ab7.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-c47919.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAELA BESSA GARCIA DE OLIVEIRA_2822485_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_processos-18dde1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab7_threads-a0e21e.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">SAULO CANTO FARIA CARNEIRO_2822493_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/q0_lab7_Hugo_Freires_Saulo_Canto_3WA-dc9eec.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/q1_lab7_Hugo_Freires_Saulo_Canto_3WA-66df09.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/q0_lab7_Hugo_Freires_Saulo_Canto_3WA-dc9eec.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/q2_lab7_Hugo_Freires_Saulo_Canto_3WA-45ba6b.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">THIAGO DAMICO COQUEIRO_2822487_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_multiplicaVetor&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-1-d0e7db.o
+duplicate symbol &#x27;_vetorPreenchido&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-1-d0e7db.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-1-d0e7db.o
+duplicate symbol &#x27;_multiplicaVetor&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-b73003.o
+duplicate symbol &#x27;_vetorPreenchido&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-b73003.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads2-54d40d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads1-b73003.o
+ld: 6 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">VICTOR FERREIRA PICORELLI_2822468_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processos-bc64e8.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/threads-e61560.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diff-legend">
+      <h2>Legenda de diferenças</h2>
+      <ul>
+        <li><span class="diff-add">+ linha recebida</span></li>
+        <li><span class="diff-del">- linha esperada</span></li>
+        <li><span class="diff-hunk">@@ contexto de mudança</span></li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Judge – Relatório</title>
+  <link rel="stylesheet" href="report.css">
+  <style>
+    /* Fallback leve (caso report.css não esteja ao lado do HTML) */
+    :root {
+      --bg:#f9fafb; --panel:#fff; --border:#e5e7eb; --text:#111827;
+      --muted:#374151; --muted-2:#6b7280; --row-alt:#fafafa; --row-hover:#f3f4f6;
+      --chip-ac:#16a34a; --chip-wa:#f59e0b; --chip-err:#dc2626; --chip-unk:#6b7280;
+      --pre-bg:#0b1020; --pre-fg:#e5e7eb; --link:#2563eb;
+      --diff-add:#22c55e; --diff-del:#ef4444; --diff-hunk:#eab308;
+    }
+    body{margin:24px;background:var(--bg);color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial;}
+    .container{max-width:1100px;margin:0 auto;}
+    h1{font-size:22px;margin:0 0 12px}
+    .legend{font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .chip{padding:2px 8px;border-radius:999px;font-weight:700;color:#fff;font-size:12px}
+    .chip-ac{background:var(--chip-ac)} .chip-wa{background:var(--chip-wa)}
+    .chip-err{background:var(--chip-err)} .chip-unk{background:var(--chip-unk)}
+    .stats{font-size:13px;color:var(--muted-2)}
+    .diff-legend{font-size:13px;color:var(--muted-2);margin:16px 0}
+    .diff-legend h2{font-size:14px;margin-bottom:6px}
+    .diff-legend ul{margin:0;padding-left:18px}
+    .diff-legend li{margin-bottom:2px}
+    table.report{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    thead th{background:#111827;color:#fff;text-align:left;padding:10px 12px;position:sticky;top:0;z-index:1}
+    tbody td{padding:10px 12px;border-top:1px solid #f3f4f6;vertical-align:top}
+    tbody tr:nth-child(even){background:var(--row-alt)}
+    tbody tr:hover{background:var(--row-hover)}
+    td.col-name{font-weight:600;width:18%}
+    td.col-status{width:10%;text-align:center}
+    td.col-msg{width:72%}
+    td.col-msg details summary{cursor:pointer;color:var(--link);text-decoration:underline;list-style:none}
+    td.col-msg details>summary::-webkit-details-marker{display:none}
+    td.col-msg pre{background:var(--pre-bg);color:var(--pre-fg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace;line-height:1.35}
+    .diff-add{color:var(--diff-add)} .diff-del{color:var(--diff-del)} .diff-hunk{color:var(--diff-hunk)}
+    .plag-box {
+      margin-top:8px;
+      padding:8px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:#fff7ed;
+      font-size:13px;
+      color:#b45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Auto Judge – Relatório</h1>
+
+    <div class="legend">
+      <span class="chip chip-ac">AC</span>
+      <span class="chip chip-wa">WA</span>
+      <span class="chip chip-err">CE/RE</span>
+      <span class="stats">Total: 22 • AC: 0 • WA: 0 • CE/RE: 22 • PL: 0</span>
+    </div>
+
+    <table class="report">
+      <thead>
+        <tr><th>name</th><th>status</th><th>msg</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name">BRUNO TARDIN FERNANDES_2787400</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-7b4386.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-31af1c.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-7b4386.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-5252f8.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DANIEL SANTOS CIPRIANI_2787397</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_DanielCipriani_DiegoFonseca_meuecho-9fb0c8.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_DanielCipriani_DiegoFonseca_minishell-cb3f33.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_DanielCipriani_DiegoFonseca_meuecho-9fb0c8.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_DanielCipriani_DiegoFonseca_meucat-708bec.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2787388</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meu_echo-d7f9fa.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meu_cat-5f35dc.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meu_echo-d7f9fa.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minha_shell-0b8f9f.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DAVI DE MENDONCA RANGEL_2787378</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-719ece.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/shell-d649b7.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-719ece.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-049e01.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DAVID PINHEIRO DA SILVA_2787396</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-d93e48.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-1715aa.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-d93e48.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/shell-8d2bc7.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DIANA JASMIN IBANEZ-SOSA_2787381</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-33eeee.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/shell-79d095.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-33eeee.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-0dcc5e.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">EDUARDO FIGUEIRA CRAVO NEUMAYER_2787394</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-1b7462.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-1f57e6.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-1b7462.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-dfd888.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">EDUARDO INFANTE DE CASTRO THOMPSON_2787383</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-9d4aa1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-58c9ea.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-9d4aa1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-6afd47.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE BERMUDES DE OLIVEIRA LEITE_2787387</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-387de1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-6ff804.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-387de1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-a68a35.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE VANZIN DOS SANTOS ROCHA_2787402</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-8c5542.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-10edf6.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-8c5542.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meushell-f43e74.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JOAO PAULO SOARES LOPES_2787399</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-a64dd5.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-dfdbfd.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-a64dd5.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-79072d.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JOAO VITOR CASTRO CASCAO_2787392</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-266547.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-54909d.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUCIE BRUNELLE_2787374</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-198c3d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/shell-d348a6.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-198c3d.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-2b6418.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUIS FELIPE DA SILVA GOMES_2787390</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/myshell-9f0e9c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-ad3c0f.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/myshell-9f0e9c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-1eb955.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MARCELO PESSOA MARTINS_2787401</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-fab3e9.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meushell-b8c1e8.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-fab3e9.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-dffa0a.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MARIA ISABEL SOARES BRANDAO NICOLAU_2787380</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-05b7ca.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meushell-23e7a5.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-05b7ca.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-d52357.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">PEDRO LOSCHI GIOVANNINI_2787372</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/myshell-fa774c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-a8f82c.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/myshell-fa774c.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-d4517b.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAEL MESQUITA TERRA PRATES_2787398</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-cd9592.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minishell-7c0b3a.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-cd9592.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-2eb9c3.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAELA BESSA GARCIA DE OLIVEIRA_2787371</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-511a6b.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-cb98f5.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell-511a6b.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-1a5b8c.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">SAULO CANTO FARIA CARNEIRO_2787385</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat_lab3_Hugo_Freires_Saulo_Canto_3WA-2daf44.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/minhashell_lab3_Hugo_Freires_Saulo_Canto_3WA-b423c2.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat_lab3_Hugo_Freires_Saulo_Canto_3WA-2daf44.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho_lab3_Hugo_Freires_Saulo_Canto_3WA-2799aa.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">THIAGO DAMICO COQUEIRO_2787391</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-4d9fc1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3-fbce7c.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meuecho-4d9fc1.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/meucat-6ba555.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">VICTOR FERREIRA PICORELLI_2787377</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_Victor_Picorelli_meucat-1b8986.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_Victor_Picorelli_myshell-44942f.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_Victor_Picorelli_meucat-1b8986.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab3_Victor_Picorelli_meuecho-6d974a.o
+ld: 2 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diff-legend">
+      <h2>Legenda de diferenças</h2>
+      <ul>
+        <li><span class="diff-add">+ linha recebida</span></li>
+        <li><span class="diff-del">- linha esperada</span></li>
+        <li><span class="diff-hunk">@@ contexto de mudança</span></li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

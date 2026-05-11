@@ -23,10 +23,9 @@ pip-selfcheck.json
 *.out
 *.o
 
-# Generated reports and temporary files
-output/
-code/output/
-*.log
+# Moodle submissions (mantém apenas o placeholder)
+submissions/*
+!submissions/.gitkeep
 
 # Arquivos de pacotes e backups
 *.zip

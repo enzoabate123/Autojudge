@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Judge – Relatório</title>
+  <link rel="stylesheet" href="report.css">
+  <style>
+    /* Fallback leve (caso report.css não esteja ao lado do HTML) */
+    :root {
+      --bg:#f9fafb; --panel:#fff; --border:#e5e7eb; --text:#111827;
+      --muted:#374151; --muted-2:#6b7280; --row-alt:#fafafa; --row-hover:#f3f4f6;
+      --chip-ac:#16a34a; --chip-wa:#f59e0b; --chip-err:#dc2626; --chip-unk:#6b7280;
+      --pre-bg:#0b1020; --pre-fg:#e5e7eb; --link:#2563eb;
+      --diff-add:#22c55e; --diff-del:#ef4444; --diff-hunk:#eab308;
+    }
+    body{margin:24px;background:var(--bg);color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial;}
+    .container{max-width:1100px;margin:0 auto;}
+    h1{font-size:22px;margin:0 0 12px}
+    .legend{font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .chip{padding:2px 8px;border-radius:999px;font-weight:700;color:#fff;font-size:12px}
+    .chip-ac{background:var(--chip-ac)} .chip-wa{background:var(--chip-wa)}
+    .chip-err{background:var(--chip-err)} .chip-unk{background:var(--chip-unk)}
+    .stats{font-size:13px;color:var(--muted-2)}
+    .diff-legend{font-size:13px;color:var(--muted-2);margin:16px 0}
+    .diff-legend h2{font-size:14px;margin-bottom:6px}
+    .diff-legend ul{margin:0;padding-left:18px}
+    .diff-legend li{margin-bottom:2px}
+    table.report{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    thead th{background:#111827;color:#fff;text-align:left;padding:10px 12px;position:sticky;top:0;z-index:1}
+    tbody td{padding:10px 12px;border-top:1px solid #f3f4f6;vertical-align:top}
+    tbody tr:nth-child(even){background:var(--row-alt)}
+    tbody tr:hover{background:var(--row-hover)}
+    td.col-name{font-weight:600;width:18%}
+    td.col-status{width:10%;text-align:center}
+    td.col-msg{width:72%}
+    td.col-msg details summary{cursor:pointer;color:var(--link);text-decoration:underline;list-style:none}
+    td.col-msg details>summary::-webkit-details-marker{display:none}
+    td.col-msg pre{background:var(--pre-bg);color:var(--pre-fg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace;line-height:1.35}
+    .diff-add{color:var(--diff-add)} .diff-del{color:var(--diff-del)} .diff-hunk{color:var(--diff-hunk)}
+    .plag-box {
+      margin-top:8px;
+      padding:8px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:#fff7ed;
+      font-size:13px;
+      color:#b45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Auto Judge – Relatório</h1>
+
+    <div class="legend">
+      <span class="chip chip-ac">AC</span>
+      <span class="chip chip-wa">WA</span>
+      <span class="chip chip-err">CE/RE</span>
+      <span class="stats">Total: 22 • AC: 0 • WA: 0 • CE/RE: 22 • PL: 0</span>
+    </div>
+
+    <table class="report">
+      <thead>
+        <tr><th>name</th><th>status</th><th>msg</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name">BRUNO TARDIN FERNANDES_2805816_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">CAIO FARIA BRITO MARTINS CHAVES_2805834_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2805847_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2805847_assignsubmission_file/main (3).c:17:5: error: unknown type name &#x27;__pid_t&#x27;; did you mean &#x27;pid_t&#x27;?
+    __pid_t p1, p2, p3;
+    ^~~~~~~
+    pid_t
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_pid_t.h:31:31: note: &#x27;pid_t&#x27; declared here
+typedef __darwin_pid_t        pid_t;
+                              ^
+1 error generated.</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c:48:9: error: implicit declaration of function &#x27;kill&#x27; is invalid in C99 [-Werror,-Wimplicit-function-declaration]
+        kill(pid_p3, SIGCONT);
+        ^
+1 error generated.</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DAVID PINHEIRO DA SILVA_2805822_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">DIANA JASMIN IBANEZ-SOSA_2805819_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">EDUARDO FIGUEIRA CRAVO NEUMAYER_2805829_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE BERMUDES DE OLIVEIRA LEITE_2805815_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">FELIPE VANZIN DOS SANTOS ROCHA_2805817_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JOAO PAULO SOARES LOPES_2805845_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JOAO VITOR CASTRO CASCAO_2805846_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUCAS MANOEL MARTINS DE SOUZA_2805818_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUCIE BRUNELLE_2805813_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">LUIS FELIPE DA SILVA GOMES_2805844_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MARCELO PESSOA MARTINS_2805840_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processoB-f91376.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processoA-76a34a.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processoB-f91376.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/main-7a4383.o
+duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processoB-f91376.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processoC-97fed7.o
+ld: 3 duplicate symbols for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">MARIA ISABEL SOARES BRANDAO NICOLAU_2805812_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAEL MESQUITA TERRA PRATES_2805831_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ duplicate symbol &#x27;_main&#x27; in:
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/processo-81f515.o
+    /var/folders/11/5q5lnn6d32v3nvc7gpl1m0h80000gp/T/lab6-c12c69.o
+ld: 1 duplicate symbol for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">SAULO CANTO FARIA CARNEIRO_2805830_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">VICTOR FERREIRA PICORELLI_2805838_assignsubmission_file</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              RE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>## Test test1 — RE
+Timeout
+## Test test2 — RE
+Timeout
+## Test test3 — RE
+Timeout
+## Test test4 — RE
+Timeout</pre></details>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diff-legend">
+      <h2>Legenda de diferenças</h2>
+      <ul>
+        <li><span class="diff-add">+ linha recebida</span></li>
+        <li><span class="diff-del">- linha esperada</span></li>
+        <li><span class="diff-hunk">@@ contexto de mudança</span></li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
