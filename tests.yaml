@@ -2,4 +2,10 @@
 tests:
   - id: test1
     expected: |     # saída esperada exata (respeita linhas e espaços)
+  - id: test2
+    expected: |  
+  - id: test3
+    expected: |  
+  - id: test4
+    expected: |  
       

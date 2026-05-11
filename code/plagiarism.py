@@ -22,11 +22,22 @@ def run_jplag(
     if basecode:
         cmd[cmd.index("--mode")+3:cmd.index("--mode")+3] = ["-bc", str(pathlib.Path(basecode).resolve())]
 
-    res = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    try:
+        res = subprocess.run(cmd, check=True, capture_output=True, text=True)
 
-    with open("output/jplag_out/jplag.log", "w", encoding="utf-8") as f:
-        f.write(res.stdout)
-        f.write(res.stderr)
+        with open("output/jplag_out/jplag.log", "w", encoding="utf-8") as f:
+            f.write(res.stdout)
+            f.write(res.stderr)
+        print("JPlag finalizado: output/jplag_out/")
+    except FileNotFoundError:
+        print("[WARN] Java não encontrado. Instale o Java ou verifique seu PATH para rodar o JPlag.")
+    except subprocess.CalledProcessError as e:
+        print(f"[WARN] Erro ao rodar JPlag: {e}. Verifique se o jplag-6.2.0.jar existe.")
+        if e.stdout or e.stderr:
+            with open("output/jplag_out/jplag.log", "w", encoding="utf-8") as f:
+                f.write(e.stdout)
+                f.write(e.stderr)
+
 
     print("JPlag finalizado: output/jplag_out/")
 
