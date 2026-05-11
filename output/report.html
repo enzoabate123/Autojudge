@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Judge – Relatório</title>
+  <link rel="stylesheet" href="report.css">
+  <style>
+    /* Fallback leve (caso report.css não esteja ao lado do HTML) */
+    :root {
+      --bg:#f9fafb; --panel:#fff; --border:#e5e7eb; --text:#111827;
+      --muted:#374151; --muted-2:#6b7280; --row-alt:#fafafa; --row-hover:#f3f4f6;
+      --chip-ac:#16a34a; --chip-wa:#f59e0b; --chip-err:#dc2626; --chip-unk:#6b7280;
+      --pre-bg:#0b1020; --pre-fg:#e5e7eb; --link:#2563eb;
+      --diff-add:#22c55e; --diff-del:#ef4444; --diff-hunk:#eab308;
+    }
+    body{margin:24px;background:var(--bg);color:var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial;}
+    .container{max-width:1100px;margin:0 auto;}
+    h1{font-size:22px;margin:0 0 12px}
+    .legend{font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .chip{padding:2px 8px;border-radius:999px;font-weight:700;color:#fff;font-size:12px}
+    .chip-ac{background:var(--chip-ac)} .chip-wa{background:var(--chip-wa)}
+    .chip-err{background:var(--chip-err)} .chip-unk{background:var(--chip-unk)}
+    .stats{font-size:13px;color:var(--muted-2)}
+    .diff-legend{font-size:13px;color:var(--muted-2);margin:16px 0}
+    .diff-legend h2{font-size:14px;margin-bottom:6px}
+    .diff-legend ul{margin:0;padding-left:18px}
+    .diff-legend li{margin-bottom:2px}
+    table.report{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    thead th{background:#111827;color:#fff;text-align:left;padding:10px 12px;position:sticky;top:0;z-index:1}
+    tbody td{padding:10px 12px;border-top:1px solid #f3f4f6;vertical-align:top}
+    tbody tr:nth-child(even){background:var(--row-alt)}
+    tbody tr:hover{background:var(--row-hover)}
+    td.col-name{font-weight:600;width:18%}
+    td.col-status{width:10%;text-align:center}
+    td.col-msg{width:72%}
+    td.col-msg details summary{cursor:pointer;color:var(--link);text-decoration:underline;list-style:none}
+    td.col-msg details>summary::-webkit-details-marker{display:none}
+    td.col-msg pre{background:var(--pre-bg);color:var(--pre-fg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace;line-height:1.35}
+    .diff-add{color:var(--diff-add)} .diff-del{color:var(--diff-del)} .diff-hunk{color:var(--diff-hunk)}
+    .plag-box {
+      margin-top:8px;
+      padding:8px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:#fff7ed;
+      font-size:13px;
+      color:#b45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Auto Judge – Relatório</h1>
+
+    <div class="legend">
+      <span class="chip chip-ac">AC</span>
+      <span class="chip chip-wa">WA</span>
+      <span class="chip chip-err">CE/RE</span>
+      <span class="stats">Total: 7 • AC: 0 • WA: 0 • CE/RE: 7 • PL: 2</span>
+    </div>
+
+    <table class="report">
+      <thead>
+        <tr><th>name</th><th>status</th><th>msg</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB 1 - Criação de processos hierárquicos - fork()-1363270</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ /usr/bin/ld: /tmp/cc92FU22.o: in function `main&#x27;:
+lab1_RafaelaBessa_2420043_LisAlmeida_2421294.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccPSH55T.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccsfoLdW.o: in function `main&#x27;:
+lab1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccW2qFo4.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccY4kSkD.o: in function `main&#x27;:
+ex1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccQM3bQ3.o: in function `main&#x27;:
+lab1_Pedro_Loschi_Julia_Kymie.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccTs3FIq.o: in function `main&#x27;:
+lab1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccSIUAYR.o: in function `main&#x27;:
+Lab1_Rafael_Prates_2210234.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccVXHe77.o: in function `main&#x27;:
+lab1_VictorPicorelli.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccPvMjda.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cccdlHRD.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccupfZSV.o: in function `main&#x27;:
+lab1_felipe_bermudes.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccC0CpaY.o: in function `main&#x27;:
+lab1_DanielCipriani_DiegoGadelha.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccHon5p2.o: in function `main&#x27;:
+ex1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccy1XnX2.o: in function `main&#x27;:
+lab1_EduardoNeumayer_HugoFreires.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccr21bvB.o: in function `main&#x27;:
+Lab_Felipe_Vanzin.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cctAgUKA.o: in function `main&#x27;:
+fork_lab1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccyDd81q.o: in function `main&#x27;:
+lab01_David_Pinheiro.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccKfBjgF.o: in function `main&#x27;:
+lab1_Saulo_Canto_3WA.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccUXff2Y.o: in function `main&#x27;:
+lab1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccfzdur0.o: in function `main&#x27;:
+Bruno_Tardin_Fernandes_2411072.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cck2v9BH.o:3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): first defined here
+collect2: error: ld returned 1 exit status</pre></details>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file/escalonador.c:10:1: error: unknown type name ‘pid_t’
+   10 | pid_t p1, p2, p3;
+      | ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file/escalonador.c: In function ‘encerra_escalonador’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file/escalonador.c:15:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   15 |     kill(p1, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAELA BESSA GARCIA DE OLIVEIRA_2805824_assignsubmission_file/escalonador.c:82:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   82 |         usleep(500000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/VICTOR FERREIRA PICORELLI_2805838_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/VICTOR FERREIRA PICORELLI_2805838_assignsubmission_file/lab6.c:60:29: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   60 |             if (atual == 1) kill(p1, SIGSTOP);
+      |                             ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO VITOR CASTRO CASCAO_2805846_assignsubmission_file/main.c: In function ‘enviar_sinal’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO VITOR CASTRO CASCAO_2805846_assignsubmission_file/main.c:37:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   37 |     if (kill(pid, sig) == -1) {
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO VITOR CASTRO CASCAO_2805846_assignsubmission_file/main.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO VITOR CASTRO CASCAO_2805846_assignsubmission_file/main.c:132:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+  132 |         usleep(500000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVID PINHEIRO DA SILVA_2805822_assignsubmission_file/lab06_David_Pinheiro.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVID PINHEIRO DA SILVA_2805822_assignsubmission_file/lab06_David_Pinheiro.c:32:17: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   32 |                 kill(pid,SIGSTOP);
+      |                 ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/EDUARDO FIGUEIRA CRAVO NEUMAYER_2805829_assignsubmission_file/lab6_EduardoNeumayer.c: In function ‘terminar_filhos’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/EDUARDO FIGUEIRA CRAVO NEUMAYER_2805829_assignsubmission_file/lab6_EduardoNeumayer.c:13:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   13 |     kill(p1, SIGTERM);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/EDUARDO FIGUEIRA CRAVO NEUMAYER_2805829_assignsubmission_file/lab6_EduardoNeumayer.c: In function ‘processo_filho’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/EDUARDO FIGUEIRA CRAVO NEUMAYER_2805829_assignsubmission_file/lab6_EduardoNeumayer.c:36:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   36 |         usleep(500000); /* 0,5 s só para não poluir tanto a tela */
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE VANZIN DOS SANTOS ROCHA_2805817_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE VANZIN DOS SANTOS ROCHA_2805817_assignsubmission_file/escalonador.c:37:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   37 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE VANZIN DOS SANTOS ROCHA_2805817_assignsubmission_file/escalonador.c:77:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   77 |         usleep(500000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/LUCIE BRUNELLE_2805813_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/LUCIE BRUNELLE_2805813_assignsubmission_file/lab6.c:40:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   40 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAEL MESQUITA TERRA PRATES_2805831_assignsubmission_file/lab6.c: In function ‘encerrar’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAEL MESQUITA TERRA PRATES_2805831_assignsubmission_file/lab6.c:33:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   33 |     kill(pid1, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAEL MESQUITA TERRA PRATES_2805831_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/RAFAEL MESQUITA TERRA PRATES_2805831_assignsubmission_file/lab6.c:141:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+  141 |         usleep(100000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c:48:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   48 |         kill(pid_p3, SIGCONT);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c:48:22: error: ‘SIGCONT’ undeclared (first use in this function)
+   48 |         kill(pid_p3, SIGCONT);
+      |                      ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c:48:22: note: each undeclared identifier is reported only once for each function it appears in
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DAVI DE MENDONCA RANGEL_2805826_assignsubmission_file/lab6.c:58:22: error: ‘SIGSTOP’ undeclared (first use in this function)
+   58 |         kill(pid_p3, SIGSTOP);
+      |                      ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE BERMUDES DE OLIVEIRA LEITE_2805815_assignsubmission_file/Lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE BERMUDES DE OLIVEIRA LEITE_2805815_assignsubmission_file/Lab6.c:22:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   22 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/FELIPE BERMUDES DE OLIVEIRA LEITE_2805815_assignsubmission_file/Lab6.c:68:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   68 |         usleep(500000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/CAIO FARIA BRITO MARTINS CHAVES_2805834_assignsubmission_file/escalonador_tempo_real.c: In function ‘processo_periodico’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/CAIO FARIA BRITO MARTINS CHAVES_2805834_assignsubmission_file/escalonador_tempo_real.c:23:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   23 |         usleep(200000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/CAIO FARIA BRITO MARTINS CHAVES_2805834_assignsubmission_file/escalonador_tempo_real.c: In function ‘cria_filhos’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/CAIO FARIA BRITO MARTINS CHAVES_2805834_assignsubmission_file/escalonador_tempo_real.c:43:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   43 |         kill(p1, SIGTERM);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:19:18: error: unknown type name ‘pid_t’
+   19 | void parar_todos(pid_t p1, pid_t p2, pid_t p3) {
+      |                  ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:19:28: error: unknown type name ‘pid_t’
+   19 | void parar_todos(pid_t p1, pid_t p2, pid_t p3) {
+      |                            ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:19:38: error: unknown type name ‘pid_t’
+   19 | void parar_todos(pid_t p1, pid_t p2, pid_t p3) {
+      |                                      ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:26:5: error: unknown type name ‘pid_t’
+   26 |     pid_t p1, p2, p3;
+      |     ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:82:9: warning: implicit declaration of function ‘parar_todos’ [-Wimplicit-function-declaration]
+   82 |         parar_todos(p1, p2, p3);
+      |         ^~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIEL SANTOS CIPRIANI_2805833_assignsubmission_file/lab6_DanielCipriani_DiegoFonseca.c:86:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   86 |         kill(p1, SIGCONT);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARIA ISABEL SOARES BRANDAO NICOLAU_2805812_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARIA ISABEL SOARES BRANDAO NICOLAU_2805812_assignsubmission_file/escalonador.c:39:5: error: unknown type name ‘pid_t’
+   39 |     pid_t pid[4]; /* índices 1..3 */
+      |     ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARIA ISABEL SOARES BRANDAO NICOLAU_2805812_assignsubmission_file/escalonador.c:52:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   52 |         kill(pid[i], SIGSTOP);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARIA ISABEL SOARES BRANDAO NICOLAU_2805812_assignsubmission_file/escalonador.c:80:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   80 |         usleep(100000); /* poll a cada 100 ms */
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARCELO PESSOA MARTINS_2805840_assignsubmission_file/main.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/MARCELO PESSOA MARTINS_2805840_assignsubmission_file/main.c:38:13: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   38 |             kill(pids[2], SIGSTOP);
+      |             ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file/lab6.c:15:8: error: unknown type name ‘pid_t’
+   15 | static pid_t pids[N];
+      |        ^~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file/lab6.c: In function ‘continua’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file/lab6.c:21:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   21 |         kill(pids[i], SIGCONT);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JULIA KYMIE DIAS OKADA_2805825_assignsubmission_file/lab6.c:104:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+  104 |         usleep(100000);   /* verifica a cada 100ms */
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2805847_assignsubmission_file/main (3).c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2805847_assignsubmission_file/main (3).c:32:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   32 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2805847_assignsubmission_file/main (3).c:89:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   89 |         usleep(100000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO PAULO SOARES LOPES_2805845_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO PAULO SOARES LOPES_2805845_assignsubmission_file/lab6.c:27:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   27 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/JOAO PAULO SOARES LOPES_2805845_assignsubmission_file/lab6.c:70:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   70 |         usleep(100000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DIANA JASMIN IBANEZ-SOSA_2805819_assignsubmission_file/lab6_dianaibanez_luciebrunelle.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/DIANA JASMIN IBANEZ-SOSA_2805819_assignsubmission_file/lab6_dianaibanez_luciebrunelle.c:34:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   34 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/SAULO CANTO FARIA CARNEIRO_2805830_assignsubmission_file/lab6_Hugo_Freires_Saulo_Canto_3WA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/SAULO CANTO FARIA CARNEIRO_2805830_assignsubmission_file/lab6_Hugo_Freires_Saulo_Canto_3WA.c:49:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   49 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/SAULO CANTO FARIA CARNEIRO_2805830_assignsubmission_file/lab6_Hugo_Freires_Saulo_Canto_3WA.c:74:20: warning: too many arguments for format [-Wformat-extra-args]
+   74 |             printf(&quot;\n--- Troca de Processo ---\n&quot;, t);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/SAULO CANTO FARIA CARNEIRO_2805830_assignsubmission_file/lab6_Hugo_Freires_Saulo_Canto_3WA.c:99:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   99 |         usleep(100000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/LUIS FELIPE DA SILVA GOMES_2805844_assignsubmission_file/lab6.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/LUIS FELIPE DA SILVA GOMES_2805844_assignsubmission_file/lab6.c:52:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   52 |     kill(p1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB 6 - Escalonamento de processos em tempo real-1394964/LUIS FELIPE DA SILVA GOMES_2805844_assignsubmission_file/lab6.c:88:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   88 |         usleep(100000);
+      |         ^~~~~~
+      |         sleep</pre></details>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB2 - Criação de processos irmãos - fork()-1387176</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ /usr/bin/ld: /tmp/cc1X3T5K.o: in function `main&#x27;:
+lab02_David_Pinheiro.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccYAMxn5.o: in function `main&#x27;:
+lab2_DanielCipriani_DiegoFonseca.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cch6c3lk.o: in function `main&#x27;:
+lab2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccNVo05N.o: in function `main&#x27;:
+lab2_RafaelaBessa_2420043_LisAlmeida_2421294.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccXYcoDd.o: in function `main&#x27;:
+Bruno_Tardin_Fernandes_2411072.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc7TjVEn.o: in function `main&#x27;:
+lab2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc7VcZjA.o: in function `main&#x27;:
+lab2_Saulo_Canto_3WA.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccMYG6EX.o: in function `main&#x27;:
+lab2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccyT1vVi.o: in function `main&#x27;:
+lab2_Pedro_Loschi_Julia_Kymie.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc5HNWHH.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccnm7IL0.o: in function `main&#x27;:
+lab2_Victor_Picorelli.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccgpQoe1.o: in function `main&#x27;:
+3WA_Caio_Faria_Brito_Lucas_Gromann.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccv0M7S5.o: in function `main&#x27;:
+lab2_EduardoNeumayer_HugoFreires.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccCheQvt.o: in function `main&#x27;:
+lab2_Felipe_Vanzin.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccFFvnPz.o: in function `main&#x27;:
+lab2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccr5Ksse.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccGugFkv.o: in function `main&#x27;:
+ex1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccEWWjKK.o: in function `main&#x27;:
+fork_lab2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccxB24ls.o: in function `main&#x27;:
+main (1).c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccjlBCgx.o: in function `main&#x27;:
+main.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccMIAFTR.o: in function `main&#x27;:
+lab2_felipe_bermudes.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccgncpGL.o:lab2_joao_lopes_bruno_rego.c:(.text.startup+0x0): first defined here
+collect2: error: ld returned 1 exit status</pre></details>
+            <div class="plag-box"><strong>Possíveis plágios:</strong><br>79.41% - INF1316_3WA_2026.1-LAB4 - Memória compartilhada-1363273</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/DIANA JASMIN IBANEZ-SOSA_2787381/shell.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/DIANA JASMIN IBANEZ-SOSA_2787381/shell.c:15:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   15 |         fgets(input, MAX, stdin);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/EDUARDO INFANTE DE CASTRO THOMPSON_2787383/minhashell.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/EDUARDO INFANTE DE CASTRO THOMPSON_2787383/minhashell.c:16:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |         fgets(linha, MAX, stdin);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/DAVID PINHEIRO DA SILVA_2787396/shell.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/DAVID PINHEIRO DA SILVA_2787396/shell.c:16:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |         fgets(line, sizeof(line), stdin);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/PEDRO LOSCHI GIOVANNINI_2787372/myshell.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/PEDRO LOSCHI GIOVANNINI_2787372/myshell.c:17:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   17 |         fgets(linha, 100, stdin);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/LUIS FELIPE DA SILVA GOMES_2787390/myshell.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/LUIS FELIPE DA SILVA GOMES_2787390/myshell.c:13:5: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   13 |     fgets(linha, 200, stdin);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/THIAGO DAMICO COQUEIRO_2787391/lab3.c: In function ‘read_command’:
+submissions/INF1316_3WA_2026.1-LAB3 - fork() e exec() - programar a shell-1363271/THIAGO DAMICO COQUEIRO_2787391/lab3.c:12:3: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   12 |   scanf(&quot; %255[^\n]&quot;, buffer);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/bin/ld: /tmp/ccaYO0HU.o: in function `main&#x27;:
+lab3_DanielCipriani_DiegoFonseca_meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccxuCOP5.o: in function `main&#x27;:
+lab3_DanielCipriani_DiegoFonseca_minishell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccAVgRjE.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc17naSU.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccV45BJN.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccFN1LuO.o: in function `main&#x27;:
+shell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cchZzusX.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccDYPsmo.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccmjvbiv.o: in function `main&#x27;:
+shell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccNeLeaI.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccwXwjO7.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cck5bPkR.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccs0vu6l.o: in function `main&#x27;:
+meushell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccO6YBrh.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccNSbeso.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc9XYMjv.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccxGDL08.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccAuTWyu.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccWIyHIs.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccPlMRzB.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc7nXEYz.o: in function `main&#x27;:
+meu_echo.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccS6GINP.o: in function `main&#x27;:
+meu_cat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc2tOuaK.o: in function `main&#x27;:
+minha_shell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccRRy0VM.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccQ6OTVp.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc7TvGX6.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc8jsPvE.o: in function `main&#x27;:
+shell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccA23dP0.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccSpsC0w.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cclKsxam.o: in function `main&#x27;:
+shell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccNzXkCc.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cchQjMQV.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccjJnCXq.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccvzp3zb.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccBfMYYO.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc8TbM6c.o: in function `main&#x27;:
+myshell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccbz9DOo.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccVefPEq.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccHxiTLq.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc0E2nem.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccYstQDF.o: in function `main&#x27;:
+myshell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cccyvfNj.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccUyITge.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccqnEtzp.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc1YMLm2.o: in function `main&#x27;:
+meushell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc17frWC.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc7ChGfb.o: in function `exibir_arquivo&#x27;:
+meucat.c:(.text+0x0): multiple definition of `exibir_arquivo&#x27;; /tmp/ccHxiTLq.o:meucat.c:(.text+0x0): first defined here
+/usr/bin/ld: /tmp/cc7ChGfb.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccMA5nHE.o: in function `main&#x27;:
+meushell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccLkjun1.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccyLA7Gx.o: in function `main&#x27;:
+lab3_Victor_Picorelli_meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cchMJEVp.o: in function `main&#x27;:
+lab3_Victor_Picorelli_meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccxvu6kS.o: in function `main&#x27;:
+lab3_Victor_Picorelli_myshell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccb7MLR1.o: in function `main&#x27;:
+meuecho_lab3_Hugo_Freires_Saulo_Canto_3WA.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccf1ZmbA.o: in function `main&#x27;:
+minhashell_lab3_Hugo_Freires_Saulo_Canto_3WA.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccKlwTqa.o: in function `main&#x27;:
+meucat_lab3_Hugo_Freires_Saulo_Canto_3WA.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccVOGTBm.o: in function `main&#x27;:
+minishell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccdEwxjU.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccveTTW0.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccIZUcfk.o: in function `main&#x27;:
+lab3.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccaBujT9.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccwDHVpq.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cce5vCYF.o: in function `main&#x27;:
+meucat.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccV5Ab4M.o: in function `main&#x27;:
+meuecho.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccFatLIP.o: in function `main&#x27;:
+minhashell.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/cccGJZnF.o:lab3_DanielCipriani_DiegoFonseca_meuecho.c:(.text.startup+0x0): first defined here
+collect2: error: ld returned 1 exit status</pre></details>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB4 - Memória compartilhada-1363273</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ /usr/bin/ld: /tmp/cc40GXLl.o: in function `main&#x27;:
+q1lab4.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccjVFtCw.o: in function `main&#x27;:
+lab4.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccBtMUnh.o: in function `main&#x27;:
+lab4-2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccR9wOO7.o: in function `main&#x27;:
+lab4-1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc1REEmw.o: in function `main&#x27;:
+lab4_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccu2DZET.o: in function `main&#x27;:
+lab4_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc0yvmmL.o: in function `main&#x27;:
+main (4).c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccS4n9Yl.o: in function `main&#x27;:
+main (5).c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc6dpIWO.o: in function `main&#x27;:
+lab4_2_DanielCipriani_DiegoFonseca.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccoQwexL.o: in function `main&#x27;:
+lab4_1_DanielCipriani_DiegoFonseca.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccmkcFAd.o: in function `main&#x27;:
+item_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc3B1Duw.o: in function `main&#x27;:
+item_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccjP1rjv.o: in function `main&#x27;:
+lab4_q1_Victor_Picorelli.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc0Jzv6V.o: in function `main&#x27;:
+lab4_q2_Victor_Picorelli.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccF1RmQA.o: in function `main&#x27;:
+lab4_parte1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc4HuSa5.o: in function `main&#x27;:
+lab4_parte2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc2COyMC.o: in function `main&#x27;:
+lab4-2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccwHF6gJ.o: in function `main&#x27;:
+lab4-1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccISPfhb.o: in function `main&#x27;:
+lab04_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccLcm0Mo.o: in function `main&#x27;:
+lab04_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccXX31cM.o: in function `main&#x27;:
+lab2_modificado.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccEicMkb.o: in function `main&#x27;:
+lab4.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccnxbTdy.o: in function `main&#x27;:
+q2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccuMzUYI.o: in function `main&#x27;:
+q1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cct7SzZy.o: in function `main&#x27;:
+lab04-1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccA8BeAm.o: in function `main&#x27;:
+Lab04-2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccKzX475.o: in function `main&#x27;:
+lab4_EduardoNeumayer.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccI35cgT.o: in function `main&#x27;:
+lab4_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccxTUbdO.o: in function `main&#x27;:
+lab4_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc5fQ1Vx.o: in function `main&#x27;:
+lab4.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccGxQMuY.o: in function `main&#x27;:
+lab4_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cciqda6m.o: in function `main&#x27;:
+lab4_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccnACTlM.o: in function `main&#x27;:
+lab4_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccpKbRIC.o: in function `main&#x27;:
+lab2copy.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccx1MPGZ.o: in function `main&#x27;:
+main1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cce3rPgt.o: in function `main&#x27;:
+main2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccd5HolS.o: in function `main&#x27;:
+lab2Refeito.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cc9lWgR8.o: in function `main&#x27;:
+lab2_shm.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccueHnTb.o: in function `main&#x27;:
+vetor_shm.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccshfIkk.o: in function `inicializar_vetor&#x27;:
+lab4_ex2.c:(.text+0x40): multiple definition of `inicializar_vetor&#x27;; /tmp/ccmkcFAd.o:item_2.c:(.text+0x0): first defined here
+/usr/bin/ld: /tmp/ccshfIkk.o: in function `trabalhador&#x27;:
+lab4_ex2.c:(.text+0x80): multiple definition of `trabalhador&#x27;; /tmp/ccmkcFAd.o:item_2.c:(.text+0x40): first defined here
+/usr/bin/ld: /tmp/ccshfIkk.o: in function `main&#x27;:
+lab4_ex2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccJnvPr6.o: in function `main&#x27;:
+main_1.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/ccrmddol.o: in function `main&#x27;:
+main_2_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+/usr/bin/ld: /tmp/cclej0xX.o: in function `main&#x27;:
+main_2.c:(.text.startup+0x0): multiple definition of `main&#x27;; /tmp/ccoEKluS.o:q2lab4.c:(.text.startup+0x0): first defined here
+collect2: error: ld returned 1 exit status</pre></details>
+            <div class="plag-box"><strong>Possíveis plágios:</strong><br>79.41% - INF1316_3WA_2026.1-LAB2 - Criação de processos irmãos - fork()-1387176</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB5 Sinais-1363276</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c: In function ‘operacoesFloat’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c:29:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   29 |     scanf(&quot;%f&quot;, &amp;a);
+      |     ^~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c:31:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   31 |     scanf(&quot;%f&quot;, &amp;b);
+      |     ^~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c: In function ‘operacoesInteiro’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c:52:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   52 |     scanf(&quot;%d&quot;, &amp;a);
+      |     ^~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/sigfpe.c:54:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   54 |     scanf(&quot;%d&quot;, &amp;b);
+      |     ^~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/filhocidio.c:49:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   49 |     kill(pid, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/loop_infinito.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/loop_infinito.c:20:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   20 |         usleep(200000); /* 200 ms */
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/escalonador.c:35:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   35 |         kill(pid1, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/JOAO VITOR CASTRO CASCAO_2799706_assignsubmission_file/escalonador.c:50:5: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   50 |     usleep(100000);
+      |     ^~~~~~
+      |     sleep
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/sigfpe.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/sigfpe.c:17:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   17 |     scanf(&quot;%d %d&quot;, &amp;val1, &amp;val2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/filhocidio.c:27:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   27 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LUCIE BRUNELLE_2799718_assignsubmission_file/escalonador.c:32:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   32 |     kill(child1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3c_filhocidio_sleep5.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3c_filhocidio_sleep5.c:41:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   41 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex4_float.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex4_float.c:19:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   19 |     scanf(&quot;%f %f&quot;, &amp;a, &amp;b);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex5_escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex5_escalonador.c:55:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   55 |         kill(filho1, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3b_filhocidio_sleep3.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3b_filhocidio_sleep3.c:39:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   39 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3a_filhocidio_loop.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3a_filhocidio_loop.c:38:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   38 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex4_int.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex4_int.c:16:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |     scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3d_filhocidio_sleep15.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO JOSE MOREIRA DE BARROS REGO_2799692_assignsubmission_file/ex3d_filhocidio_sleep15.c:40:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   40 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex5.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex5.c:36:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   36 |     kill(pid1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-b.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-b.c:35:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   35 |     kill(pid, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-a.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-a.c:35:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   35 |     kill(pid, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-c.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-c.c:39:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   39 |     kill(pid, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-d.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex3-d.c:39:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   39 |     kill(pid, SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex4.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex4.c:22:3: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   22 |   scanf(&quot;%lf&quot;, &amp;d1);
+      |   ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex4.c:24:3: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   24 |   scanf(&quot;%lf&quot;, &amp;d2);
+      |   ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex4.c:34:3: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   34 |   scanf(&quot;%d&quot;, &amp;n1);
+      |   ^~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/GUILHERME MELO GRATZ_2799695_assignsubmission_file/ex4.c:36:3: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   36 |   scanf(&quot;%d&quot;, &amp;n2);
+      |   ^~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq9_loop_Hugo_Freires_Saulo_Canto_3WA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq9_loop_Hugo_Freires_Saulo_Canto_3WA.c:11:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   11 |         usleep(250000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq8_escalonador_Hugo_Freires_Saulo_Canto_3WA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq8_escalonador_Hugo_Freires_Saulo_Canto_3WA.c:39:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   39 |     kill(pid1, SIGCONT);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq4_filhocidio_Hugo_Freires_Saulo_Canto_3WA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq4_filhocidio_Hugo_Freires_Saulo_Canto_3WA.c:99:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   99 |     if (kill(pid_filho, SIGKILL) &lt; 0 &amp;&amp; errno != ESRCH) {
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq3_sigkill_Hugo_Freires_Saulo_Canto_3WA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/SAULO CANTO FARIA CARNEIRO_2799717_assignsubmission_file/lab5_arq3_sigkill_Hugo_Freires_Saulo_Canto_3WA.c:24:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   24 |     kill(getpid(), SIGKILL);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2799711_assignsubmission_file/divisao.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2799711_assignsubmission_file/divisao.c:12:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   12 |     scanf(&quot;%d&quot;,&amp;num1);
+      |     ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2799711_assignsubmission_file/divisao.c:14:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   14 |     scanf(&quot;%d&quot;,&amp;num2);
+      |     ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2799711_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DANIELLE GUIMARAES CRUZ DE OLIVEIRA_2799711_assignsubmission_file/escalonador.c:26:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |     kill(filho1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:27:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   27 |     kill(f1, SIGSTOP); // SIGSTOP para o processo
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:48:24: error: expected expression before ‘[’ token
+   48 |     kill(f1, SIGKILL); [cite: 347]
+      |                        ^
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:48:25: error: ‘cite’ undeclared (first use in this function)
+   48 |     kill(f1, SIGKILL); [cite: 347]
+      |                         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:48:25: note: each undeclared identifier is reported only once for each function it appears in
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:48:35: error: expected ‘;’ before ‘kill’
+   48 |     kill(f1, SIGKILL); [cite: 347]
+      |                                   ^
+      |                                   ;
+   49 |     kill(f2, SIGKILL); [cite: 347]
+      |     ~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:49:24: error: expected expression before ‘[’ token
+   49 |     kill(f2, SIGKILL); [cite: 347]
+      |                        ^
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex5.c:49:35: error: expected ‘;’ before ‘wait’
+   49 |     kill(f2, SIGKILL); [cite: 347]
+      |                                   ^
+      |                                   ;
+......
+   52 |     wait(NULL);
+      |     ~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex4.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex4.c:15:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   15 |     scanf(&quot;%f %f&quot;, &amp;f1, &amp;f2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/FELIPE BERMUDES DE OLIVEIRA LEITE_2799703_assignsubmission_file/Lab5ex4.c:21:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   21 |     scanf(&quot;%d %d&quot;, &amp;i1, &amp;i2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item5/loop_eterno.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item5/loop_eterno.c:12:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   12 |         usleep(200000);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item5/item5_escalonador.c: In function ‘mata_e_espera’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item5/item5_escalonador.c:35:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   35 |     if (kill(pid, SIGKILL) &lt; 0 &amp;&amp; errno != ESRCH) {
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item3/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item3/filhocidio.c:76:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   76 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item4/item4_operacoes.c: In function ‘sigfpe_handler’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/BRUNO TARDIN FERNANDES_2799700_assignsubmission_file/item4/item4_operacoes.c:13:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   13 |     write(STDOUT_FILENO, msg, sizeof(msg) - 1);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/EDUARDO INFANTE DE CASTRO THOMPSON_2799716_assignsubmission_file/lab5.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/EDUARDO INFANTE DE CASTRO THOMPSON_2799716_assignsubmission_file/lab5.c:18:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   18 |     scanf(&quot;%d %d&quot;, &amp;a_int, &amp;b_int);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/EDUARDO INFANTE DE CASTRO THOMPSON_2799716_assignsubmission_file/lab5.c:27:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   27 |     scanf(&quot;%f %f&quot;, &amp;a_float, &amp;b_float);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/EDUARDO INFANTE DE CASTRO THOMPSON_2799716_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/EDUARDO INFANTE DE CASTRO THOMPSON_2799716_assignsubmission_file/escalonador.c:28:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   28 |     kill(f1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioB.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioB.c:26:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/trataSinais.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/trataSinais.c:16:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |     scanf(&quot;%f %f&quot;, &amp;f1, &amp;f2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/trataSinais.c:26:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   26 |     scanf(&quot;%d %d&quot;, &amp;i1, &amp;i2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioA.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioA.c:26:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/miniEscalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/miniEscalonador.c:26:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |         kill(filhos[i%2], SIGCONT);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioC.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioC.c:26:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioD.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/MARCELO PESSOA MARTINS_2799696_assignsubmission_file/filhocidioD.c:26:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   26 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/filhocidio.c:41:13: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   41 |             kill(pid, SIGKILL);
+      |             ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/q5.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/q5.c:48:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   48 |     kill(filho1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/q4.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/VICTOR FERREIRA PICORELLI_2799686_assignsubmission_file/q4.c:18:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   18 |     scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/PEDRO LOSCHI GIOVANNINI_2799697_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/PEDRO LOSCHI GIOVANNINI_2799697_assignsubmission_file/filhocidio.c:20:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   20 |     kill(filho1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/PEDRO LOSCHI GIOVANNINI_2799697_assignsubmission_file/SIGFPE.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/PEDRO LOSCHI GIOVANNINI_2799697_assignsubmission_file/SIGFPE.c:15:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   15 |     scanf(&quot;%f %f&quot;, &amp;r1, &amp;r2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/PEDRO LOSCHI GIOVANNINI_2799697_assignsubmission_file/SIGFPE.c:20:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   20 |     scanf(&quot;%d %d&quot;, &amp;i1, &amp;i2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/filhocidio.c:55:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   55 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/int.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/int.c:16:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |     scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/CAIO FARIA BRITO MARTINS CHAVES_2799690_assignsubmission_file/escalonador.c:28:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   28 |         kill(f1, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/filhocidio.c:31:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   31 |         kill(pid, SIGKILL);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:44:5: warning: implicit declaration of function ‘signal’ [-Wimplicit-function-declaration]
+   44 |     signal(SIGALRM, trata_alarme);
+      |     ^~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:44:12: error: ‘SIGALRM’ undeclared (first use in this function)
+   44 |     signal(SIGALRM, trata_alarme);
+      |            ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:44:12: note: each undeclared identifier is reported only once for each function it appears in
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:48:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   48 |         kill(pid_filho1, SIGCONT);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:48:26: error: ‘SIGCONT’ undeclared (first use in this function)
+   48 |         kill(pid_filho1, SIGCONT);
+      |                          ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:51:26: error: ‘SIGSTOP’ undeclared (first use in this function)
+   51 |         kill(pid_filho1, SIGSTOP);
+      |                          ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DAVI DE MENDONCA RANGEL_2799694_assignsubmission_file/coord.c:61:22: error: ‘SIGKILL’ undeclared (first use in this function)
+   61 |     kill(pid_filho1, SIGKILL);
+      |                      ^~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIANA JASMIN IBANEZ-SOSA_2799693_assignsubmission_file/lab5-1.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIANA JASMIN IBANEZ-SOSA_2799693_assignsubmission_file/lab5-1.c:24:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   24 |     scanf(&quot;%f %f&quot;, &amp;val1, &amp;val2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIANA JASMIN IBANEZ-SOSA_2799693_assignsubmission_file/agendador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIANA JASMIN IBANEZ-SOSA_2799693_assignsubmission_file/agendador.c:32:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   32 |     kill(child1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIEGO GADELHA FONSECA_2799704_assignsubmission_file/divisao.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIEGO GADELHA FONSECA_2799704_assignsubmission_file/divisao.c:13:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   13 |     scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIEGO GADELHA FONSECA_2799704_assignsubmission_file/coordenador.c: In function ‘alternar_processos’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/DIEGO GADELHA FONSECA_2799704_assignsubmission_file/coordenador.c:13:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   13 |     kill(filhos[ativo], SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/filhocidio.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/filhocidio.c:52:13: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   52 |         if (kill(pid, 0) == 0) {
+      |             ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/escalonador.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/escalonador.c:25:5: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   25 |     kill(filho1, SIGSTOP);
+      |     ^~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/calc.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/calc.c:17:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   17 |     scanf(&quot;%f %f&quot;, &amp;f1, &amp;f2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB5 Sinais-1363276/LIS VILLANOVA ALMEIDA_2799684_assignsubmission_file/calc.c:27:5: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   27 |     scanf(&quot;%d %d&quot;, &amp;i1, &amp;i2);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~</pre></details>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="col-name">INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280</td>
+          <td class="col-status">
+            <span class="chip chip-err">
+              CE
+            </span>
+          </td>
+          <td class="col-msg">
+            <details><summary>ver detalhes</summary><pre>CE:
+ submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:63:5: warning: ignoring return value of ‘pipe’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   63 |     pipe(pipe_inicio);
+      |     ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:64:5: warning: ignoring return value of ‘pipe’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   64 |     pipe(pipe_resultado);
+      |     ^~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:78:13: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   78 |             read(pipe_inicio[0], &amp;sinal, 1);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:88:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   88 |             write(pipe_resultado[1], &amp;r, sizeof(Resultado));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:102:9: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  102 |         write(pipe_inicio[1], &quot;A&quot;, 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/CAIO FARIA BRITO MARTINS CHAVES_2822469_assignsubmission_file/processos.c:107:9: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  107 |         read(pipe_resultado[0], &amp;r, sizeof(Resultado));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/processos.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/processos.c:34:26: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   34 |             while (!*go) usleep(10);
+      |                          ^~~~~~
+      |                          sleep
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:10:8: error: unknown type name ‘pthread_barrier_t’
+   10 | static pthread_barrier_t barrier;
+      |        ^~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c: In function ‘worker’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:16:5: warning: implicit declaration of function ‘pthread_barrier_wait’; did you mean ‘pthread_cond_wait’? [-Wimplicit-function-declaration]
+   16 |     pthread_barrier_wait(&amp;barrier);
+      |     ^~~~~~~~~~~~~~~~~~~~
+      |     pthread_cond_wait
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:31:5: warning: implicit declaration of function ‘pthread_barrier_init’; did you mean ‘pthread_attr_init’? [-Wimplicit-function-declaration]
+   31 |     pthread_barrier_init(&amp;barrier, NULL, (unsigned)(W + 1));
+      |     ^~~~~~~~~~~~~~~~~~~~
+      |     pthread_attr_init
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/BRUNO JOSE MOREIRA DE BARROS REGO_2822486_assignsubmission_file/threads.c:91:5: warning: implicit declaration of function ‘pthread_barrier_destroy’; did you mean ‘pthread_attr_destroy’? [-Wimplicit-function-declaration]
+   91 |     pthread_barrier_destroy(&amp;barrier);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+      |     pthread_attr_destroy
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/LUIS FELIPE DA SILVA GOMES_2822484_assignsubmission_file/lab7.c: In function ‘worker’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/LUIS FELIPE DA SILVA GOMES_2822484_assignsubmission_file/lab7.c:21:9: warning: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Wimplicit-function-declaration]
+   21 |         usleep(100);
+      |         ^~~~~~
+      |         sleep
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/DAVI DE MENDONCA RANGEL_2822475_assignsubmission_file/lab7_threads.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/DAVI DE MENDONCA RANGEL_2822475_assignsubmission_file/lab7_threads.c:40:56: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   40 |         pthread_create(&amp;threads[t], NULL, alteraVetor, (void *)t);
+      |                                                        ^
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/RAFAEL MESQUITA TERRA PRATES_2822480_assignsubmission_file/lab7_processos.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/RAFAEL MESQUITA TERRA PRATES_2822480_assignsubmission_file/lab7_processos.c:80:9: warning: implicit declaration of function ‘kill’ [-Wimplicit-function-declaration]
+   80 |         kill(pids[i], SIGSTOP);
+      |         ^~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file/processos.c: In function ‘main’:
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file/processos.c:81:13: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   81 |             read(start_pipe[i][0], &amp;sinal_inicio, 1);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file/processos.c:95:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   95 |             write(result_pipe[i][1], &amp;r, sizeof(Resultado));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file/processos.c:113:9: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  113 |         write(start_pipe[i][1], &quot;S&quot;, 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+submissions/INF1316_3WA_2026.1-LAB7 - Paralelismo e concorrência-1363280/PEDRO LOSCHI GIOVANNINI_2822482_assignsubmission_file/processos.c:122:9: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  122 |         read(result_pipe[i][0], &amp;r, sizeof(Resultado));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre></details>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diff-legend">
+      <h2>Legenda de diferenças</h2>
+      <ul>
+        <li><span class="diff-add">+ linha recebida</span></li>
+        <li><span class="diff-del">- linha esperada</span></li>
+        <li><span class="diff-hunk">@@ contexto de mudança</span></li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,3 +1,29 @@
-The operation couldn’t be completed. Unable to locate a Java Runtime.
-Please visit http://www.java.com for information on installing Java.
+2026-05-11-11:42:03_241 [WARN] JPlagVersionChecker - There is a newer version (6.3.0) available. You can download the newest version here: https://github.com/jplag/JPlag/releases
+2026-05-11-11:42:04_508 [INFO] JPlag - Total time for comparing submissions: 0h 00min 00s 276ms
+2026-05-11-11:42:04_510 [INFO] ClusteringFactory - Calculating clusters via spectral clustering with cumulative distribution function pre-processing...
 
+Finding Clusters  <<+>         > 0:00:00
+Finding Clusters  < <+>        > 0:00:00
+Finding Clusters : complete
+2026-05-11-11:42:05_213 [INFO] ReportObjectFactory - Start writing report...
+2026-05-11-11:42:05_219 [INFO] ReportObjectFactory - Start to export results...
+2026-05-11-11:42:05_645 [INFO] OutputFileGenerator - Successfully written the result: output/jplag_out/resultados.jplag
+2026-05-11-11:42:05_645 [INFO] OutputFileGenerator - View the result using --mode
+
+Loading Submissions   0% [===================        ] 3/7 (0:00:00 / 0:00:00)
+Loading Submissions 100% [===========================] 7/7 (0:00:00 / 0:00:00)
+Loading Submissions 100% [===========================] 7/7 (0:00:00 / 0:00:00)
+
+Parsing Submissions   0% [                                 ] 0/7 (0:00:00 / ?)
+Parsing Submissions 100% [===========================] 7/7 (0:00:00 / 0:00:00)
+Parsing Submissions 100% [===========================] 7/7 (0:00:00 / 0:00:00)
+
+Preparing Submissions  57% [==============           ] 4/7 (0:00:00 / 0:00:00)
+Preparing Submissions 100% [=========================] 7/7 (0:00:00 / 0:00:00)
+Preparing Submissions 100% [=========================] 7/7 (0:00:00 / 0:00:00)
+
+Comparing Submission Pairs   0% [                        ]  0/21 (0:00:00 / ?)
+Comparing Submission Pairs 100% [==================] 21/21 (0:00:00 / 0:00:00)
+Comparing Submission Pairs 100% [==================] 21/21 (0:00:00 / 0:00:00)
+May 11, 2026 11:42:04 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
