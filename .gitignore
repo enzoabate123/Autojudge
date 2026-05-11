@@ -18,15 +18,6 @@ include/
 pyvenv.cfg
 pip-selfcheck.json
 
-# Build/compile outputs
-*.exe
-*.out
-*.o
-
-# Moodle submissions (mantém apenas o placeholder)
-submissions/*
-!submissions/.gitkeep
-
 # Arquivos de pacotes e backups
 *.zip
 *.tar
