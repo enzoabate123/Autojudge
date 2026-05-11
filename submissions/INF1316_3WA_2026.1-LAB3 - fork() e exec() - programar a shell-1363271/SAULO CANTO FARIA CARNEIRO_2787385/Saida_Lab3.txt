@@ -1,0 +1,103 @@
+[c2320940@professor-x ~]$ cd lab3
+[c2320940@professor-x ~/lab3]$ gcc meuecho.c -o meuecho
+[c2320940@professor-x ~/lab3]$ gcc meucat.c -o meucat
+[c2320940@professor-x ~/lab3]$ gcc minhashell.c -o minhashell
+[c2320940@professor-x ~/lab3]$ ./meuecho oi tudo bem?
+oi tudo bem?
+[c2320940@professor-x ~/lab3]$ ./meucat meuecho.c meucat.c
+#include <stdio.h>
+
+int main(int argc, char *argv[]) { //argc = quantas palavras - *argv[] = vetor de ponteiros para o inicio de cada palavra
+
+    for (int i = 1; i < argc; i++) { // pula o item em 0, eh o comando. Executa o loop para cada parametro (cada palavra)
+        printf("%s", argv[i]);  //imprime o paramtro da vez na tela
+        
+        if (i < argc - 1) { // verifica se n eh a ultima palavra. Se nao for, imprime um espaco para separar as palavras
+            printf(" ");
+        }
+    }
+
+    printf("\n"); //quebra de linha
+
+    return 0;
+}#include <stdio.h>
+
+int main(int argc, char *argv[]) { //argc = quantas palavras - *argv[] = vetor de ponteiros para o inicio de cada palavra
+   
+    if (argc < 2){
+        printf("ERRO: Nao foram passados arquivos como parametros!");
+        return 0;
+    }
+    
+    for (int i = 1; i < argc; i++) { // pula o item em 0, eh o comando. Executa o loop para cada parametro (cada arquivo)
+
+        FILE *arq = fopen(argv[i], "r"); //abre o arquivo
+
+        if (arq == NULL) { // erro ao abrir o arquivo
+            printf("Erro ao abrir %s\n", argv[i]); 
+            continue;
+        }
+
+        int c; // variavel que mantem o ultimo char lido obs: int para ler o eof sem problema
+
+        while ((c = fgetc(arq)) != EOF) { //enquanto o char atual do arquivo nao for o final de arquivo (-1)
+            putchar(c); //imprime na tela o char atual
+        }
+
+        fclose(arq);
+
+    }
+
+    return 0;
+}[c2320940@professor-x ~/lab3]$ ./minhashell
+minha_shell> ./meuecho oi tudo bem?
+oi tudo bem?
+minha_shell> ./meucat meuecho.c meucat.c
+#include <stdio.h>
+
+int main(int argc, char *argv[]) { //argc = quantas palavras - *argv[] = vetor de ponteiros para o inicio de cada palavra
+
+    for (int i = 1; i < argc; i++) { // pula o item em 0, eh o comando. Executa o loop para cada parametro (cada palavra)
+        printf("%s", argv[i]);  //imprime o paramtro da vez na tela
+        
+        if (i < argc - 1) { // verifica se n eh a ultima palavra. Se nao for, imprime um espaco para separar as palavras
+            printf(" ");
+        }
+    }
+
+    printf("\n"); //quebra de linha
+
+    return 0;
+}#include <stdio.h>
+
+int main(int argc, char *argv[]) { //argc = quantas palavras - *argv[] = vetor de ponteiros para o inicio de cada palavra
+   
+    if (argc < 2){
+        printf("ERRO: Nao foram passados arquivos como parametros!");
+        return 0;
+    }
+    
+    for (int i = 1; i < argc; i++) { // pula o item em 0, eh o comando. Executa o loop para cada parametro (cada arquivo)
+
+        FILE *arq = fopen(argv[i], "r"); //abre o arquivo
+
+        if (arq == NULL) { // erro ao abrir o arquivo
+            printf("Erro ao abrir %s\n", argv[i]); 
+            continue;
+        }
+
+        int c; // variavel que mantem o ultimo char lido obs: int para ler o eof sem problema
+
+        while ((c = fgetc(arq)) != EOF) { //enquanto o char atual do arquivo nao for o final de arquivo (-1)
+            putchar(c); //imprime na tela o char atual
+        }
+
+        fclose(arq);
+
+    }
+
+    return 0;
+}minha_shell> ls
+meucat	meucat.c  meuecho  meuecho.c  minhashell  minhashell.c
+minha_shell>   
+

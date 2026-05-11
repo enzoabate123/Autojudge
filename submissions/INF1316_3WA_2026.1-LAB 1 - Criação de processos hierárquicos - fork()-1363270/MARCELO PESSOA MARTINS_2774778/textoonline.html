@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><p dir="ltr"><strong>Relatório laboratório 1 - Sistemas Operacionais</strong></p>
+<p dir="ltr">Marcelo Pessoa Martins - 2311947<br><br></p>
+<p dir="ltr">Saída do programa anexado:<br><br></p>
+<p dir="ltr">processo pai, pid=2971196, n=1001</p>
+<p dir="ltr">processo filho, pid=2971197, n=10001</p>
+<p dir="ltr">processo neto, pid=2971198, n=100001</p>
+<p dir="ltr"><br>A execução do programa resulta na impressão de três valores diferentes para a variável n, associados a três PIDs distintos, o que está perfeitamente consistente com o esperado.</p>
+<p dir="ltr">Os valores são diferentes porque a chamada de sistema fork() cria uma cópia exata dos valores da memória do processo original. Assim, o filho e o neto iniciam suas execuções com o valor de n que existia no momento de suas respectivas criações, mas a partir daí, operam em áreas de memória totalmente isoladas. Como não há compartilhamento de memória entre os processos, as adições realizadas dentro dos loops (soma de 1, 10 e 100) alteram apenas a cópia local e independente da variável n de cada processo, sem afetar as demais.</p></body></html>

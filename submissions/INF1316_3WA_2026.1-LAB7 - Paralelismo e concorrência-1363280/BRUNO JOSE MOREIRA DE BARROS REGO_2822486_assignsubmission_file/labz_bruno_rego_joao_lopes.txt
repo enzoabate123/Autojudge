@@ -1,0 +1,91 @@
+Lab 7
+
+Bruno Rego 2410246
+Joao Paulo Lopes 2410876
+
+2. OBJETIVO
+Criar um vetor de 10.000 inteiros inicializados com 5 e aplicar a operacao
+v[i] = v[i] * 2 + 2 usando 10 workers paralelos, primeiro com processos (fork)
+e depois com threads (pthreads), comparando resultados e tempo de execucao.
+
+3. ESTRUTURA DO PROGRAMA
+processos.c — cria 10 processos filhos via fork(); cada filho recebe uma copia
+  do vetor e aplica a operacao; o pai mede o tempo e verifica seu proprio vetor.
+  Funcoes: main() — inicializa vetor, faz fork, sincroniza via mmap (flag "go"),
+  mede tempo com gettimeofday e verifica igualdade das posicoes no processo pai.
+
+threads.c — cria 10 threads via pthread_create(); todas compartilham o mesmo
+  vetor e aplicam a operacao sem sincronizacao de acesso.
+  Funcoes: worker() — aplica v[i]=v[i]*2+2 em todas as posicoes apos barreira;
+  main() — inicializa vetor, cria threads, usa pthread_barrier para medir tempo
+  excluindo criacao das threads, verifica igualdade e exibe estatisticas.
+
+comparacao.sh — script que compila e executa ambos os programas com 1, 2, 4, 8,
+  10, 16, 32 e 64 workers, exibindo os tempos lado a lado para comparacao.
+
+4. SOLUCAO
+PASSO 1 — Inicializacao:
+  O vetor global v[10000] e preenchido com o valor 5 antes de qualquer worker
+  ser criado, garantindo estado inicial identico nos dois programas.
+
+PASSO 2 — Criacao dos workers e sincronizacao do timer:
+  Em processos.c, os filhos sao criados e ficam em espera ativa (usleep) ate o
+  pai setar a flag "go" em memoria compartilhada (mmap MAP_SHARED|MAP_ANONYMOUS),
+  momento em que gettimeofday marca o inicio — excluindo o tempo de fork().
+  Em threads.c, um pthread_barrier_t com tamanho W+1 faz todas as threads e o
+  main esperarem juntos; ao serem liberadas, main chama gettimeofday logo apos,
+  excluindo o tempo de pthread_create().
+
+PASSO 3 — Execucao do trabalho:
+  Cada worker (processo ou thread) percorre todas as 10.000 posicoes e aplica
+  v[i] = v[i] * 2 + 2 sem qualquer mecanismo de exclusao mutua.
+  Em processos.c cada filho opera em sua propria copia de memoria (copy-on-write),
+  portanto nao ha interferencia entre eles; resultado no pai: v[i] = 5 (inalterado).
+  Em threads.c todas operam no mesmo endereco fisico; a operacao nao e atomica
+  (leitura, calculo e escrita sao passos separados), gerando corrida de dados.
+
+PASSO 4 — Verificacao e saida:
+  Apos wait()/join(), o programa percorre o vetor verificando se todas as posicoes
+  sao iguais a v[0]; exibe tempo, flag SIM/NAO e estatisticas (min, max, media).
+
+Saida tipica com 10 workers:
+
+  PROCESSOS (W=10)
+  Tempo de execucao : 426 us (0.426 ms)
+  Todas posicoes iguais: SIM
+  Valor v[0] no pai : 5
+
+  THREADS (W=10) 
+  Tempo de execucao    : 186 us (0.186 ms)
+  Todas posicoes iguais: NAO
+  v[0]=7166  min=894  max=7166  media=6811.54  posicoes_divergentes=924
+
+Tabela de escalabilidade (tempo em microsegundos, execucao tipica):
+
+  Workers   Processos (us)   Threads (us)   Razao P/T
+  1         196              40             4.90
+  2         177              51             3.47
+  4         225              30             7.50
+  8         247              76             3.25
+  10        403              320            1.26
+  16        459              366            1.25
+  32        869              1268           0.69
+  64        1336             1840           0.73
+
+5. OBSERVACOES E CONCLUSOES
+Com processos, fork() cria copias independentes do espaco de enderecamento via
+copy-on-write; cada filho modifica sua propria copia sem interferir nos outros,
+portanto o vetor no pai permanece com todos os valores iguais a 5 — sem corrida
+de dados, resultado deterministico, porem o pai nao enxerga as modificacoes.
+
+Com threads, o vetor e compartilhado diretamente na memoria; a operacao
+v[i]=v[i]*2+2 e uma sequencia read-modify-write nao-atomica, causando corrida
+de dados: posicoes diferentes recebem quantidades distintas de aplicacoes da
+funcao (entre 1 e 10 vezes), resultando em valores entre 12 e 7166 — NAO iguais.
+
+Threads sao consistentemente mais rapidas que processos para poucos workers
+(razao ~3x a 8x) pois evitam o custo de fork(); acima de ~32 workers ambos
+pioram por contenção de cache e overhead de escalonamento, e a vantagem das
+threads desaparece; para resultado correto com threads seria necessario mutex
+ou operacoes atomicas, o que aumentaria o tempo de execucao.
+
